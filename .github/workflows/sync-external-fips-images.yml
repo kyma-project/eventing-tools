@@ -29,7 +29,7 @@ jobs:
       bash-fips-tag: ${{ steps.parse.outputs.bash-fips-tag }}
       bash-fips-source: ${{ steps.parse.outputs.bash-fips-source }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Parse images
         id: parse
         shell: bash
@@ -45,7 +45,7 @@ jobs:
 
   build-nats:
     name: Build nats image
-    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@main
+    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@6fe0307028ecab69188196c2234f89aa8c536840 # main
     needs: parse-images
     with:
       name: ${{ needs.parse-images.outputs.nats-fips-name }}
@@ -58,7 +58,7 @@ jobs:
 
   build-nats-server-config-reloader:
     name: Build reloader image
-    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@main
+    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@6fe0307028ecab69188196c2234f89aa8c536840 # main
     needs: parse-images
     with:
       name: ${{ needs.parse-images.outputs.nats-server-config-reloader-fips-name }}
@@ -71,7 +71,7 @@ jobs:
 
   build-prometheus-nats-exporter:
     name: Build prometheus image
-    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@main
+    uses: kyma-project/test-infra/.github/workflows/image-builder.yml@6fe0307028ecab69188196c2234f89aa8c536840 # main
     needs: parse-images
     with:
       name: ${{ needs.parse-images.outputs.prometheus-nats-exporter-fips-name }}
