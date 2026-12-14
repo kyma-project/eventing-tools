@@ -20,6 +20,6 @@ permissions:
 
 jobs:
   sync-external-images:
-    uses: kyma-project/test-infra/.github/workflows/image-syncer.yml@main
+    uses: kyma-project/test-infra/.github/workflows/image-syncer.yml@6fe0307028ecab69188196c2234f89aa8c536840 # main
     with:
       debug: true
